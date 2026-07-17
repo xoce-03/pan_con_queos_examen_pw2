@@ -4,54 +4,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de Vehículos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h1>Lista de Vehículos</h1>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h1 class="mb-4">Gestión de Vehículos</h1>
 
-    @if(session('success'))
-        <div style="color: green;">{{ session('success') }}</div>
-    @endif
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
 
-    <a href="{{ route('vehiculos.create') }}">Registrar Nuevo Vehículo</a>
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Lista de Vehículos</h5>
+                <a href="{{ route('vehiculos.create') }}" class="btn btn-light btn-sm">Registrar Nuevo Vehículo</a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mt-3">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Placa</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Año</th>
+                                <th>Color</th>
+                                <th>Kilometraje</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($vehiculos as $vehiculo)
+                                <tr>
+                                    <td>{{ $vehiculo->id }}</td>
+                                    <td>{{ $vehiculo->placa }}</td>
+                                    <td>{{ $vehiculo->marca }}</td>
+                                    <td>{{ $vehiculo->modelo }}</td>
+                                    <td>{{ $vehiculo->anio }}</td>
+                                    <td>{{ $vehiculo->color }}</td>
+                                    <td>{{ $vehiculo->kilometraje }} km</td>
+                                    <td>
+                                        <a href="{{ route('vehiculos.edit', $vehiculo->id) }}" class="btn btn-warning btn-sm">Editar</a>
+                                        <form action="{{ route('vehiculos.destroy', $vehiculo->id) }}" method="POST" class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Seguro que deseas eliminar este vehículo?')">Eliminar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="8" class="text-center text-muted">No hay vehículos registrados en el sistema.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <table border="1" cellpadding="10" cellspacing="0" style="margin-top: 20px;">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Placa</th>
-                <th>Marca</th>
-                <th>Modelo</th>
-                <th>Año</th>
-                <th>Color</th>
-                <th>Kilometraje</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($vehiculos as $vehiculo)
-                <tr>
-                    <td>{{ $vehiculo->id }}</td>
-                    <td>{{ $vehiculo->placa }}</td>
-                    <td>{{ $vehiculo->marca }}</td>
-                    <td>{{ $vehiculo->modelo }}</td>
-                    <td>{{ $vehiculo->anio }}</td>
-                    <td>{{ $vehiculo->color }}</td>
-                    <td>{{ $vehiculo->kilometraje }}</td>
-                    <td>
-                        <a href="{{ route('vehiculos.edit', $vehiculo->id) }}">Editar</a>
-                        <form action="{{ route('vehiculos.destroy', $vehiculo->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" onclick="return confirm('¿Eliminar vehículo?')">Eliminar</button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="8">No hay vehículos registrados.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

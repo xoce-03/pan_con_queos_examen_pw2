@@ -4,69 +4,80 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrar Vehículo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h1>Registrar Nuevo Vehículo</h1>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">Registrar Nuevo Vehículo</h4>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ route('vehiculos.store') }}" method="POST">
+                            @csrf
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Placa:</label>
+                                    <input type="text" name="placa" class="form-control @error('placa') is-invalid @enderror" value="{{ old('placa') }}" placeholder="Ej: ABC-1234">
+                                    @error('placa')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Marca:</label>
+                                    <input type="text" name="marca" class="form-control @error('marca') is-invalid @enderror" value="{{ old('marca') }}" placeholder="Ej: Toyota">
+                                    @error('marca')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
 
-    <form action="{{ route('vehiculos.store') }}" method="POST">
-        @csrf
-        
-        <div>
-            <label>Placa:</label><br>
-            <input type="text" name="placa" value="{{ old('placa') }}">
-            @error('placa')
-                <div style="color: red;">{{ $message }}</div>
-            @enderror
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Modelo:</label>
+                                    <input type="text" name="modelo" class="form-control @error('modelo') is-invalid @enderror" value="{{ old('modelo') }}" placeholder="Ej: Corolla">
+                                    @error('modelo')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Año:</label>
+                                    <input type="number" name="anio" class="form-control @error('anio') is-invalid @enderror" value="{{ old('anio') }}" placeholder="Ej: 2020">
+                                    @error('anio')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Color:</label>
+                                    <input type="text" name="color" class="form-control @error('color') is-invalid @enderror" value="{{ old('color') }}" placeholder="Ej: Rojo">
+                                    @error('color')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Kilometraje:</label>
+                                    <input type="number" name="kilometraje" class="form-control @error('kilometraje') is-invalid @enderror" value="{{ old('kilometraje', 0) }}">
+                                    @error('kilometraje')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end mt-4">
+                                <a href="{{ route('vehiculos.index') }}" class="btn btn-secondary me-2">Cancelar</a>
+                                <button type="submit" class="btn btn-success">Guardar Vehículo</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
-        <br>
-
-        <div>
-            <label>Marca:</label><br>
-            <input type="text" name="marca" value="{{ old('marca') }}">
-            @error('marca')
-                <div style="color: red;">{{ $message }}</div>
-            @enderror
-        </div>
-        <br>
-
-        <div>
-            <label>Modelo:</label><br>
-            <input type="text" name="modelo" value="{{ old('modelo') }}">
-            @error('modelo')
-                <div style="color: red;">{{ $message }}</div>
-            @enderror
-        </div>
-        <br>
-
-        <div>
-            <label>Año:</label><br>
-            <input type="number" name="anio" value="{{ old('anio') }}">
-            @error('anio')
-                <div style="color: red;">{{ $message }}</div>
-            @enderror
-        </div>
-        <br>
-
-        <div>
-            <label>Color:</label><br>
-            <input type="text" name="color" value="{{ old('color') }}">
-            @error('color')
-                <div style="color: red;">{{ $message }}</div>
-            @enderror
-        </div>
-        <br>
-
-        <div>
-            <label>Kilometraje:</label><br>
-            <input type="number" name="kilometraje" value="{{ old('kilometraje', 0) }}">
-            @error('kilometraje')
-                <div style="color: red;">{{ $message }}</div>
-            @enderror
-        </div>
-        <br>
-
-        <button type="submit">Guardar Vehículo</button>
-        <a href="{{ route('vehiculos.index') }}">Cancelar</a>
-    </form>
+    </div>
 </body>
 </html>
